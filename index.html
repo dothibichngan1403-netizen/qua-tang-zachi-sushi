@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món Quà Tri Ân Zachi Sushi — Quà Tặng Cảm Xúc 4D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B83A2D'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32'%3E%F0%9F%8D%A3%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Món quà gửi tặng đến Zachi Sushi - Chúc Zachi Sushi sẽ là điểm đến cho thực khách bốn phương. Người gửi: Ngân Đỗ (0902.65.2225)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --washi-bg: #FAF5EB;
+      --washi-card: #FFFDF8;
+      --washi-soft: #F3EAD9;
+      --sumi: #1E1B18;
+      --sumi-soft: #463E37;
+      --wood: #5A3E2B;
+      --wood-light: #7D583F;
+      --vermilion: #B83A2D;
+      --vermilion-dark: #922A20;
+      --gold: #C89B3C;
+      --gold-bright: #E2BE6B;
+      --gold-soft: rgba(200, 155, 60, 0.22);
+      --border-soft: rgba(90, 62, 43, 0.16);
+      --shadow-warm: 0 18px 48px rgba(30, 27, 24, 0.10);
+      --shadow-card: 0 10px 30px rgba(90, 62, 43, 0.08);
+      --base-fs: 19px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-fs);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--sumi);
+      background-color: var(--washi-bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(200, 155, 60, 0.10), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(184, 58, 45, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(90, 62, 43, 0.08), transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(90, 62, 43, 0.015) 0px,
+          rgba(90, 62, 43, 0.015) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient 4D floating particles */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Welcome Gift Overlay */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(200, 155, 60, 0.20), transparent 55%),
+        linear-gradient(155deg, #1E1B18 0%, #2D231C 52%, #191512 100%);
+      color: var(--washi-bg);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+      overflow-y: auto;
+    }
+
+    .welcome-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06) translateZ(40px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(255, 253, 248, 0.08), rgba(200, 155, 60, 0.06));
+      border: 1.5px solid rgba(226, 190, 107, 0.42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(226, 190, 107, 0.08);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .welcome-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 190, 107, 0.45);
+      background: rgba(184, 58, 45, 0.25);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .welcome-avatar {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold-bright);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .welcome-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+      line-height: 1.3;
+      font-weight: 700;
+      color: #FFF9EE;
+      margin: 0 0 14px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-sub {
+      font-size: 0.96rem;
+      color: #E7DEC8;
+      margin: 0 auto 26px;
+      max-width: 560px;
+    }
+
+    .btn-open-gift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(135deg, var(--vermilion) 0%, #D14B3C 50%, var(--vermilion-dark) 100%);
+      color: #FFFDF8;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(184, 58, 45, 0.45), 0 0 0 0 rgba(226, 190, 107, 0.45);
+      animation: pulseGlow 2.4s infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-open-gift:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 40px rgba(184, 58, 45, 0.6);
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 12px 34px rgba(184, 58, 45, 0.45), 0 0 0 0 rgba(226, 190, 107, 0.45); }
+      70% { box-shadow: 0 12px 34px rgba(184, 58, 45, 0.45), 0 0 0 14px rgba(226, 190, 107, 0); }
+      100% { box-shadow: 0 12px 34px rgba(184, 58, 45, 0.45), 0 0 0 0 rgba(226, 190, 107, 0); }
+    }
+
+    .welcome-sender {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: rgba(243, 234, 217, 0.78);
+    }
+
+    /* Sticky Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 245, 235, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-mini-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--sumi);
+    }
+
+    .brand-mini-sub {
+      font-size: 0.72rem;
+      color: var(--wood);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--washi-card);
+      color: var(--sumi);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--gold);
+      background: var(--washi-soft);
+    }
+
+    .tool-btn.music-on {
+      border-color: var(--vermilion);
+      background: rgba(184, 58, 45, 0.10);
+      color: var(--vermilion-dark);
+    }
+
+    /* Main Container & 6 Trang Lộc Navigation */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    .loc-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .loc-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .loc-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .loc-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--sumi-soft);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(90, 62, 43, 0.04);
+    }
+
+    .loc-tab:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .loc-tab.active {
+      background: linear-gradient(145deg, var(--sumi) 0%, #382B22 100%);
+      color: #FFFDF8;
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(30, 27, 24, 0.18);
+    }
+
+    .loc-tab-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--vermilion);
+    }
+
+    .loc-tab.active .loc-tab-num {
+      color: var(--gold-bright);
+    }
+
+    .loc-tab-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* 4D Perspective Stage */
+    .stage-4d {
+      perspective: 1800px;
+    }
+
+    .loc-page {
+      display: none;
+      background: var(--washi-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-warm);
+      padding: 34px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .loc-page {
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+    }
+
+    .loc-page::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--vermilion), var(--gold), var(--wood), var(--vermilion));
+    }
+
+    .loc-page.active {
+      display: block;
+      animation: pageEnter4D 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter4D {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) rotateX(4deg) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .page-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(184, 58, 45, 0.09);
+      border: 1px solid rgba(184, 58, 45, 0.22);
+      color: var(--vermilion-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      line-height: 1.25;
+      color: var(--sumi);
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .page-lead {
+      font-size: 1.02rem;
+      color: var(--sumi-soft);
+      margin: 0 0 24px;
+    }
+
+    /* Hero Layout (Trang Lộc 1) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-quote-box {
+      padding: 20px 22px;
+      border-left: 4px solid var(--vermilion);
+      background: linear-gradient(135deg, var(--washi-soft), rgba(250, 245, 235, 0.6));
+      border-radius: 0 16px 16px 0;
+      margin-bottom: 20px;
+    }
+
+    .hero-quote-box p {
+      margin: 0;
+      font-weight: 600;
+      color: var(--wood);
+    }
+
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--washi-bg);
+      border: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sumi);
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      padding: 12px;
+      background: #FFF;
+      border: 1.5px solid rgba(200, 155, 60, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(30, 27, 24, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-photo-frame:hover {
+      transform: perspective(900px) rotateY(-3deg) rotateX(2deg) translateY(-4px);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .hero-photo-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--wood);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Cards & Grids */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .cards-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-2, .cards-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--washi-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--vermilion-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p, .info-card ul {
+      margin: 0;
+      color: var(--sumi-soft);
+      font-size: 0.94rem;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .story-banner {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #27211C 0%, #3E2D22 100%);
+      color: #FAF5EB;
+      border: 1px solid rgba(226, 190, 107, 0.35);
+      margin: 20px 0;
+    }
+
+    .story-banner blockquote {
+      margin: 0 0 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #FFF9EE;
+      line-height: 1.45;
+    }
+
+    .story-banner cite {
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* Menu Top 6 Grid (Trang Lộc 3) */
+    .top6-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--washi-bg);
+      border: 1px solid var(--border-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .top6-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--gold);
+    }
+
+    .top6-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .top6-body h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--sumi);
+    }
+
+    .top6-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--sumi-soft);
+    }
+
+    /* Gallery Art-Frames (Trang Lộc 4) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .art-frame {
+      background: #FFFFFF;
+      padding: 12px 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(200, 155, 60, 0.35);
+      box-shadow: 0 10px 28px rgba(30, 27, 24, 0.08);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-frame:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 18px 40px rgba(30, 27, 24, 0.14);
+      border-color: var(--vermilion);
+    }
+
+    .art-frame-mat {
+      background: var(--washi-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .art-frame-mat.portrait-mat {
+      padding: 8px;
+      background: linear-gradient(135deg, #EFE5D3, #FAF5EB);
+    }
+
+    .art-frame-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .art-frame-mat.portrait-mat img {
+      object-fit: contain;
+      max-height: 100%;
+    }
+
+    .art-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--wood);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Blessing Letter (Trang Lộc 5) */
+    .blessing-box {
+      padding: 28px 26px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #FFFDF8 0%, #F7EFE0 100%);
+      border: 2px solid rgba(200, 155, 60, 0.45);
+      box-shadow: inset 0 0 36px rgba(200, 155, 60, 0.08);
+      position: relative;
+    }
+
+    .blessing-box p {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      color: var(--sumi);
+    }
+
+    .signature-card {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(90, 62, 43, 0.30);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .signature-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--vermilion-dark);
+    }
+
+    .signature-contact {
+      font-weight: 600;
+      color: var(--wood);
+      font-size: 0.95rem;
+    }
+
+    /* CTA & Connect (Trang Lộc 6) */
+    .connect-hero {
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1E1B18 0%, #3A271E 100%);
+      color: #FAF5EB;
+      text-align: center;
+      border: 1.5px solid rgba(226, 190, 107, 0.4);
+      margin-bottom: 22px;
+    }
+
+    .connect-hero h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      margin: 0 0 10px;
+      color: var(--gold-bright);
+    }
+
+    .connect-hero p {
+      margin: 0 auto 22px;
+      max-width: 620px;
+      color: #EDE3D0;
+    }
+
+    .btn-fb-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--vermilion) 0%, #C84334 100%);
+      border: 1.5px solid var(--gold-bright);
+      color: #FFFDF8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 12px 30px rgba(184, 58, 45, 0.42);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-fb-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(184, 58, 45, 0.56);
+    }
+
+    .btn-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--washi-card);
+      border: 1px solid var(--border-soft);
+      color: var(--wood);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary-link:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion-dark);
+    }
+
+    /* Page Footer Prev/Next */
+    .page-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--washi-bg);
+      color: var(--sumi);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--washi-soft);
+    }
+
+    .pager-btn.primary {
+      background: var(--sumi);
+      color: #FFFDF8;
+      border-color: var(--gold);
+    }
+
+    .pager-btn.primary:hover:not(:disabled) {
+      background: var(--vermilion-dark);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pager-status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--wood);
+    }
+
+    /* Photo Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(20, 17, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 920px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      color: #FAF5EB;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(226, 190, 107, 0.5);
+      background: rgba(30, 27, 24, 0.85);
+      color: #FFF;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Audio: Mary's Boy Child (English version) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/marys-boy-child.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Welcome Overlay -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="welcome-card">
+      <div class="welcome-seal">✦ Thiệp Quà Tặng Cảm Xúc 4D ✦</div>
+      <img src="assets/images/avatar.jpg" alt="Biểu tượng Zachi Sushi" class="welcome-avatar" />
+      <h1 id="welcome-heading" class="welcome-title">
+        Món quà gửi tặng đến Zachi Sushi - Chúc Zachi Sushi sẽ là điểm đến cho thực khách bốn phương
+      </h1>
+      <p class="welcome-sub">
+        Trân trọng gửi gắm 6 Trang Lộc tri ân hương vị Nhật Bản ấm áp tại Đức Hòa cùng giai điệu Giáng Sinh an lành <em>“Mary’s Boy Child”</em>.
+      </p>
+      <button id="btn-open-gift" class="btn-open-gift" type="button">
+        <span>🎁 Chạm Để Mở Món Quà</span>
+      </button>
+      <div class="welcome-sender">
+        Người gửi: <strong>Ngân Đỗ</strong> — Điện thoại / Zalo: <strong>0902.65.2225</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Toolbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <img src="assets/images/avatar.jpg" alt="Zachi Sushi" />
+        <div class="brand-mini-text">
+          <span class="brand-mini-title">ZACHI SUSHI — Món Quà Tri Ân</span>
+          <span class="brand-mini-sub">6 Trang Lộc Đại Cát • Người tặng: Ngân Đỗ</span>
+        </div>
+      </div>
+
+      <div class="toolbar-controls">
+        <button id="font-dec" class="tool-btn" type="button" title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A-</button>
+        <button id="font-inc" class="tool-btn" type="button" title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
+        <button id="music-toggle" class="tool-btn" type="button" aria-pressed="false">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">Bật nhạc</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 6 Trang Lộc Experience -->
+  <main class="app-shell">
+    <nav class="loc-nav" aria-label="Điều hướng 6 Trang Lộc">
+      <button class="loc-tab active" data-page="1" type="button">
+        <span class="loc-tab-num">Trang Lộc 1</span>
+        <span class="loc-tab-name">Chào Đón &amp; Dấu Ấn</span>
+      </button>
+      <button class="loc-tab" data-page="2" type="button">
+        <span class="loc-tab-num">Trang Lộc 2</span>
+        <span class="loc-tab-name">Câu Chuyện &amp; Phong Vị</span>
+      </button>
+      <button class="loc-tab" data-page="3" type="button">
+        <span class="loc-tab-num">Trang Lộc 3</span>
+        <span class="loc-tab-name">Điểm Nhấn Ẩm Thực</span>
+      </button>
+      <button class="loc-tab" data-page="4" type="button">
+        <span class="loc-tab-num">Trang Lộc 4</span>
+        <span class="loc-tab-name">Khoảnh Khắc Đáng Nhớ</span>
+      </button>
+      <button class="loc-tab" data-page="5" type="button">
+        <span class="loc-tab-num">Trang Lộc 5</span>
+        <span class="loc-tab-name">Lời Chúc &amp; Tri Ân</span>
+      </button>
+      <button class="loc-tab" data-page="6" type="button">
+        <span class="loc-tab-num">Trang Lộc 6</span>
+        <span class="loc-tab-name">Kết Nối Facebook</span>
+      </button>
+    </nav>
+
+    <div class="stage-4d">
+      <!-- TRANG LỘC 1 -->
+      <section class="loc-page active" data-page="1" aria-label="Trang Lộc 1">
+        <div class="page-kicker">Trang Lộc 1 / 6 • Khai Mở Duyên Lành</div>
+        <div class="hero-grid">
+          <div>
+            <h2 class="page-heading">
+              Món quà gửi tặng đến Zachi Sushi - Chúc Zachi Sushi sẽ là điểm đến cho thực khách bốn phương
+            </h2>
+            <div class="hero-quote-box">
+              <p>“ZACHI SUSHI – Gửi vị ngon Nhật Bản, trao niềm vui và những điều tốt đẹp đến tất cả Khách hàng!”</p>
+            </div>
+            <p class="page-lead">
+              Giữa nhịp sống rộn ràng tại Đức Hòa, <strong>Quán ăn Nhật Bản tại Đức Hoà - ZACHI SUSHI</strong> đã trở thành một góc ẩm thực ấm áp, nơi từng đĩa sashimi cá hồi tươi rói, từng cuộn sushi tỉ mỉ hay thố mì cay nóng hổi đều được chuẩn bị bằng cả tâm huyết.
+            </p>
+            <div class="stat-chips">
+              <span class="stat-chip">🍣 Nhà hàng Nhật Bản</span>
+              <span class="stat-chip">📅 Thành lập 22/10/2024</span>
+              <span class="stat-chip">⭐ 88% thực khách đề xuất</span>
+              <span class="stat-chip">💛 790+ người theo dõi</span>
+            </div>
+          </div>
+          <div class="hero-photo-frame">
+            <img src="assets/images/cover.jpg" alt="Sashimi cá hồi tươi Zachi Sushi trên mành tre" />
+            <div class="hero-photo-caption">Sắc cam hồng cá hồi tươi ngon — Biểu tượng sung túc và may mắn tại Zachi Sushi</div>
+          </div>
+        </div>
+        <div class="page-pager">
+          <button class="pager-btn" type="button" disabled>← Trang Trước</button>
+          <span class="pager-status">Trang Lộc 1 / 6</span>
+          <button class="pager-btn primary next-btn" type="button">Tiếp Trang Lộc 2 →</button>
+        </div>
+      </section>
+
+      <!-- TRANG LỘC 2 -->
+      <section class="loc-page" data-page="2" aria-label="Trang Lộc 2">
+        <div class="page-kicker">Trang Lộc 2 / 6 • Câu Chuyện &amp; Phong Vị Quán</div>
+        <h2 class="page-heading">Triết Lý Ẩm Thực Gửi Trọn Yêu Thương</h2>
+        <p class="page-lead">
+          Trên trang chính thức của mình, Zachi Sushi chia sẻ một góc nhìn thật đẹp về văn hóa ẩm thực xứ Phù Tang: món ăn ngon không chỉ để thưởng thức bằng vị giác, mà còn là cách gửi gắm lời chúc bình an và gắn kết tình thân.
+        </p>
+
+        <div class="story-banner">
+          <blockquote>
+            “Trong văn hóa Nhật Bản, ẩm thực không chỉ đơn thuần là ăn ngon mà còn là cách người Nhật gửi gắm những lời chúc tốt đẹp trong cuộc sống… Điều may mắn nhất chính là được thưởng thức món ngon, có sức khỏe, có người thân yêu bên cạnh và tận hưởng những khoảnh khắc bình an.”
+          </blockquote>
+          <cite>— Chia sẻ từ Quán ăn Nhật Bản tại Đức Hoà - ZACHI SUSHI</cite>
+        </div>
+
+        <div class="cards-2">
+          <div class="info-card">
+            <h3>🌸 4 Mong Ước Tốt Lành Từ Đĩa Cá Hồi Tươi</h3>
+            <ul>
+              <li><strong>May mắn &amp; Tài lộc:</strong> Sắc cam hồng rực rỡ gợi mở khởi đầu thịnh vượng.</li>
+              <li><strong>Sức khỏe &amp; Trường thọ:</strong> Nguồn Omega-3 và protein dồi dào nuôi dưỡng cơ thể.</li>
+              <li><strong>Sung túc &amp; Đủ đầy:</strong> Đĩa sashimi đầy đặn tượng trưng cuộc sống ấm no, viên mãn.</li>
+              <li><strong>Niềm vui &amp; Gắn kết:</strong> Cùng nhau chia sẻ món ngon để vun đắp tình thân, tình bạn.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🏮 Hồ Sơ Quán Trên Trang Chính Chủ</h3>
+            <ul>
+              <li><strong>Tên trang:</strong> Quán ăn Nhật Bản tại Đức Hoà - ZACHI SUSHI</li>
+              <li><strong>Địa chỉ phục vụ:</strong> 768 Võ Văn Ngân, Đức Hoà, Tây Ninh (Long An cũ — góc đường ĐT 825 &amp; Võ Văn Ngân, cách công viên Võ Văn Tần hướng đi TP.HCM 200m)</li>
+              <li><strong>Địa chỉ niêm yết trên trang:</strong> 307 TL 825, Ấp Bình Tiền 2, Đức Hoà Hạ, Đức Hoà, Long An</li>
+              <li><strong>Dịch vụ:</strong> Ăn tại nhà hàng · Giao hàng (App Shipping / App Godi) · Nhận hàng ngay bên ngoài</li>
+              <li><strong>Hotline đặt món:</strong> 0909.045.467 &amp; 093 913 48 68</li>
+              <li><strong>Email:</strong> phamphuchaudh@gmail.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-pager">
+          <button class="pager-btn prev-btn" type="button">← Trang Lộc 1</button>
+          <span class="pager-status">Trang Lộc 2 / 6</span>
+          <button class="pager-btn primary next-btn" type="button">Tiếp Trang Lộc 3 →</button>
+        </div>
+      </section>
+
+      <!-- TRANG LỘC 3 -->
+      <section class="loc-page" data-page="3" aria-label="Trang Lộc 3">
+        <div class="page-kicker">Trang Lộc 3 / 6 • Điểm Nhấn Ẩm Thực &amp; Trải Nghiệm</div>
+        <h2 class="page-heading">Top 6 Món Được Yêu Thích &amp; Sự Tận Tâm Từng Đơn Hàng</h2>
+        <p class="page-lead">
+          Từ những bài đăng mộc mạc đầy niềm vui của quán, có thể cảm nhận rõ sự tin yêu của thực khách gần xa dành cho thực đơn phong phú và cách phục vụ chu đáo tại Zachi Sushi.
+        </p>
+
+        <div class="cards-3">
+          <div class="top6-item">
+            <div class="top6-num">1</div>
+            <div class="top6-body">
+              <h4>Sushi – Sashimi</h4>
+              <p>Cá hồi tươi sáng, cuộn cơm chỉn chu và cả Bánh Sinh Nhật bằng Sushi – Sashimi độc đáo.</p>
+            </div>
+          </div>
+          <div class="top6-item">
+            <div class="top6-num">2</div>
+            <div class="top6-body">
+              <h4>Mì Cay 7 Cấp Độ</h4>
+              <p>Món đắt khách hàng đầu được đóng gói cẩn thận trước khi giao đến tận tay thực khách.</p>
+            </div>
+          </div>
+          <div class="top6-item">
+            <div class="top6-num">3</div>
+            <div class="top6-body">
+              <h4>Mì Ý Đa Vị</h4>
+              <p>Mì Ý sốt bò băm đậm đà, mì Ý cua, mì Ý cá hồi áp chảo hấp dẫn cho mọi lứa tuổi.</p>
+            </div>
+          </div>
+          <div class="top6-item">
+            <div class="top6-num">4</div>
+            <div class="top6-body">
+              <h4>Pizza Nóng Hổi</h4>
+              <p>Lựa chọn nhẹ nhàng buổi xế với pizza phô mai bắp, hải sản, bò băm và nấm.</p>
+            </div>
+          </div>
+          <div class="top6-item">
+            <div class="top6-num">5</div>
+            <div class="top6-body">
+              <h4>Lẩu Ấm Áp</h4>
+              <p>Nổi bật với Lẩu Kim Chi thập cẩm — có những lúc quán giao liền 8 phần lẩu một lượt.</p>
+            </div>
+          </div>
+          <div class="top6-item">
+            <div class="top6-num">6</div>
+            <div class="top6-body">
+              <h4>Gà Giòn &amp; Bento Trưa</h4>
+              <p>Những phần Bento cơm Nhật ấm áp như cơm mẹ nấu cho người đi làm, đi học và cả gia đình.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-2" style="margin-top: 22px;">
+          <div class="info-card">
+            <h3>🎂 Bánh Sinh Nhật Sushi &amp; Sashimi</h3>
+            <p>
+              Một sáng tạo được thực khách thích thú: chiếc bánh sinh nhật kết từ Sushi và Sashimi cá hồi tươi ngon — vừa sang trọng khi thổi nến, vừa thưởng thức trọn vẹn bữa tiệc bổ dưỡng bên người thân.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>💬 Niềm Tự Hào Từ Đội Ngũ Zachi</h3>
+            <p>
+              <em>“Sáng bé nhân viên nói: ‘Quán Zachi mình giao mì cay nhiều nhất Đức Hoà này á cô’. Nghe mà hãnh diện hết sức à.”</em><br />
+              Và lời tri ân chân chất của chị Vân: <strong>“Vân rất biết ơn vì ZACHI luôn được mọi người yêu thương.”</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="page-pager">
+          <button class="pager-btn prev-btn" type="button">← Trang Lộc 2</button>
+          <span class="pager-status">Trang Lộc 3 / 6</span>
+          <button class="pager-btn primary next-btn" type="button">Tiếp Trang Lộc 4 →</button>
+        </div>
+      </section>
+
+      <!-- TRANG LỘC 4 -->
+      <section class="loc-page" data-page="4" aria-label="Trang Lộc 4">
+        <div class="page-kicker">Trang Lộc 4 / 6 • Triển Lãm Khoảnh Khắc Đáng Nhớ</div>
+        <h2 class="page-heading">Sắc Hương Ẩm Thực Qua Từng Khung Hình</h2>
+        <p class="page-lead">
+          Toàn bộ hình ảnh thực tế từ trang Facebook Zachi Sushi đã được làm nét, khử mờ và lồng trong khung tranh thanh lịch. Chạm vào từng bức ảnh để xem kích thước lớn rõ nét.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="art-frame" data-full="assets/images/avatar.jpg" data-caption="Sushi cuộn cá hồi phủ trứng cá chuồn &amp; bơ xanh — Hình ảnh đại diện đặc trưng của Zachi Sushi">
+            <div class="art-frame-mat portrait-mat">
+              <img src="assets/images/avatar.jpg" alt="Sushi cuộn cá hồi Zachi Sushi" />
+            </div>
+            <figcaption class="art-caption">Sushi Cuộn Cá Hồi Trứng Cá</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/sushi-02.jpg" data-caption="Đại tiệc Sashimi Cá Hồi tươi lát dày óng ánh sắc cam hồng cùng rong nho">
+            <div class="art-frame-mat">
+              <img src="assets/images/sushi-02.jpg" alt="Đại tiệc Sashimi cá hồi" />
+            </div>
+            <figcaption class="art-caption">Đại Tiệc Sashimi Cá Hồi Tươi</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/sushi-01.jpg" data-caption="Khay Sushi Cá Hồi, Tôm Ebi, Thanh Cua và Cơm Cuộn chuẩn bị chỉn chu">
+            <div class="art-frame-mat">
+              <img src="assets/images/sushi-01.jpg" alt="Khay Sushi tổng hợp" />
+            </div>
+            <figcaption class="art-caption">Khay Sushi Tổng Hợp Chỉn Chu</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/dish-05.jpg" data-caption="Bánh Sinh Nhật bằng Sushi và Sashimi cá hồi — Sang trọng, ngon miệng và giàu dinh dưỡng">
+            <div class="art-frame-mat">
+              <img src="assets/images/dish-05.jpg" alt="Bánh sinh nhật Sushi và Sashimi" />
+            </div>
+            <figcaption class="art-caption">Bánh Sinh Nhật Sushi &amp; Sashimi</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/moment-01.jpg" data-caption="Cơm Cá Hồi Bơ Rong Nho đầy đặn dinh dưỡng cho bữa trưa văn phòng &amp; gia đình">
+            <div class="art-frame-mat">
+              <img src="assets/images/moment-01.jpg" alt="Cơm cá hồi bơ rong nho" />
+            </div>
+            <figcaption class="art-caption">Cơm Cá Hồi Bơ Rong Nho</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/sushi-04.jpg" data-caption="Mì Ý cua, Mì Ý cá hồi áp chảo &amp; hải sản phủ phô mai nóng hổi">
+            <div class="art-frame-mat">
+              <img src="assets/images/sushi-04.jpg" alt="Mì Ý cua và cá hồi" />
+            </div>
+            <figcaption class="art-caption">Mì Ý Cua &amp; Cá Hồi Áp Chảo</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/moment-02.jpg" data-caption="Mì Ý Sốt Bò Băm thơm ngon, đóng hộp gọn gàng sẵn sàng giao tận nơi">
+            <div class="art-frame-mat">
+              <img src="assets/images/moment-02.jpg" alt="Mì Ý sốt bò băm" />
+            </div>
+            <figcaption class="art-caption">Mì Ý Sốt Bò Băm Giao Khách</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/dish-09.jpg" data-caption="Pizza nhà Zachi Sushi nóng hổi với phô mai béo ngậy, hải sản và bò băm">
+            <div class="art-frame-mat">
+              <img src="assets/images/dish-09.jpg" alt="Pizza Zachi Sushi" />
+            </div>
+            <figcaption class="art-caption">Pizza Hải Sản &amp; Bò Băm</figcaption>
+          </figure>
+
+          <figure class="art-frame" data-full="assets/images/dish-11.jpg" data-caption="Bộ ba Pizza Hải Sản, Nấm và Phô Mai Bắp thơm lừng buổi xế chiều">
+            <div class="art-frame-mat">
+              <img src="assets/images/dish-11.jpg" alt="Pizza buổi xế Zachi Sushi" />
+            </div>
+            <figcaption class="art-caption">Pizza Nấm &amp; Phô Mai Bắp</figcaption>
+          </figure>
+        </div>
+
+        <div class="page-pager">
+          <button class="pager-btn prev-btn" type="button">← Trang Lộc 3</button>
+          <span class="pager-status">Trang Lộc 4 / 6</span>
+          <button class="pager-btn primary next-btn" type="button">Tiếp Trang Lộc 5 →</button>
+        </div>
+      </section>
+
+      <!-- TRANG LỘC 5 -->
+      <section class="loc-page" data-page="5" aria-label="Trang Lộc 5">
+        <div class="page-kicker">Trang Lộc 5 / 6 • Lời Chúc &amp; Tri Ân Chân Thành</div>
+        <h2 class="page-heading">Gửi Trọn Tâm Tình Đến Đội Ngũ Zachi Sushi</h2>
+
+        <div class="blessing-box">
+          <p>
+            Thân gửi <strong>Zachi Sushi</strong> cùng chị <strong>Vân</strong> và các bạn nhân viên tận tâm,
+          </p>
+          <p>
+            Nhìn từng bài chia sẻ giản dị mỗi ngày — từ sáng sớm hãnh diện vì giao được thật nhiều phần mì cay, những lúc tất bật chuẩn bị 8 nồi lẩu giao khách, cho đến tâm huyết chăm chút từng hộp Bento cơm trưa ấm áp hay chiếc bánh sinh nhật bằng Sushi cá hồi rực rỡ — có thể cảm nhận trọn vẹn tình yêu nghề mà quán dành cho từng thực khách.
+          </p>
+          <p>
+            Nhân món quà nhỏ này, xin chúc <strong>Zachi Sushi</strong> ngày càng đắt khách, luôn giữ vững hương vị riêng biệt tươi ngon và tinh thần phục vụ ấm áp, chân thành. Chúc quán bước sang năm mới bình an, sung túc, đơn hàng rộn ràng mỗi ngày và thực sự trở thành <strong>điểm đến ẩm thực Nhật Bản thân quen được thực khách bốn phương yêu mến</strong>!
+          </p>
+
+          <div class="signature-card">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--wood);">Trân trọng gửi tặng,</div>
+              <div class="signature-name">Ngân Đỗ</div>
+            </div>
+            <div class="signature-contact">
+              📞 Điện thoại / Zalo: <strong>0902.65.2225</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-pager">
+          <button class="pager-btn prev-btn" type="button">← Trang Lộc 4</button>
+          <span class="pager-status">Trang Lộc 5 / 6</span>
+          <button class="pager-btn primary next-btn" type="button">Tiếp Trang Lộc 6 →</button>
+        </div>
+      </section>
+
+      <!-- TRANG LỘC 6 -->
+      <section class="loc-page" data-page="6" aria-label="Trang Lộc 6">
+        <div class="page-kicker">Trang Lộc 6 / 6 • Kết Nối &amp; Lời Mời Ghé Thăm</div>
+        <h2 class="page-heading">Mời Thực Khách Bốn Phương Ghé Zachi Sushi</h2>
+
+        <div class="connect-hero">
+          <h3>Quán ăn Nhật Bản tại Đức Hoà - ZACHI SUSHI</h3>
+          <p>
+            Ghé thăm trang Facebook chính thức của quán để theo dõi những món mới thơm ngon mỗi ngày, đặt bàn ấm cúng hoặc gọi giao tận nơi cho gia đình và bạn bè.
+          </p>
+          <a id="fb-official-link" class="btn-fb-primary" href="https://www.facebook.com/profile.php?id=61563851044603" target="_blank" rel="noopener noreferrer">
+            <span>📘 Kết Nối Facebook Chính Chủ</span>
+          </a>
+        </div>
+
+        <div class="cards-2">
+          <div class="info-card">
+            <h3>📍 Thông Tin Ghé Quán &amp; Đặt Món</h3>
+            <ul>
+              <li><strong>Địa chỉ phục vụ:</strong> 768 Võ Văn Ngân, Đức Hoà, Tây Ninh (Long An cũ — góc ĐT 825 &amp; Võ Văn Ngân)</li>
+              <li><strong>Địa chỉ trang:</strong> 307 TL 825, Ấp Bình Tiền 2, Đức Hoà Hạ, Đức Hoà, Long An</li>
+              <li><strong>Hotline đặt món / giao hàng:</strong> <a href="tel:0909045467" style="color: var(--vermilion-dark); font-weight: 700;">0909.045.467</a> · <a href="tel:0939134868" style="color: var(--vermilion-dark); font-weight: 700;">093 913 48 68</a></li>
+              <li><strong>Dịch vụ:</strong> Ăn tại nhà hàng · Giao hàng (App Shipping / App Godi) · Nhận tại quán</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>🎁 Thông Tin Người Tặng Quà</h3>
+            <p style="margin-bottom: 14px;">
+              Website quà tặng cảm xúc 4D được thiết kế riêng gửi tặng <strong>Zachi Sushi</strong> với tất cả sự trân quý.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn-secondary-link" href="tel:0902652225">📞 Gọi Ngân Đỗ: 0902.65.2225</a>
+              <a class="btn-secondary-link" href="https://zalo.me/0902652225" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo: 0902.65.2225</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-pager">
+          <button class="pager-btn prev-btn" type="button">← Trang Lộc 5</button>
+          <span class="pager-status">Trang Lộc 6 / 6 • Đại Cát Đại Lợi</span>
+          <button class="pager-btn primary" id="btn-back-top" type="button">↺ Về Trang Lộc 1</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng ảnh">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const totalPages = 6;
+      let currentPage = 1;
+      let fontSize = 19;
+
+      const overlay = document.getElementById('welcome-overlay');
+      const openBtn = document.getElementById('btn-open-gift');
+      const audio = document.getElementById('bg-music');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+
+      const tabs = Array.from(document.querySelectorAll('.loc-tab'));
+      const pages = Array.from(document.querySelectorAll('.loc-page'));
+
+      function updateMusicUI(isPlaying) {
+        musicToggle.setAttribute('aria-pressed', String(isPlaying));
+        if (isPlaying) {
+          musicToggle.classList.add('music-on');
+          musicIcon.textContent = '🔊';
+          musicLabel.textContent = "Mary's Boy Child (Đang phát)";
+        } else {
+          musicToggle.classList.remove('music-on');
+          musicIcon.textContent = '🔇';
+          musicLabel.textContent = 'Bật nhạc';
+        }
+      }
+
+      function startMusicSmooth() {
+        audio.volume = 0.05;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            updateMusicUI(true);
+            let vol = 0.05;
+            const timer = setInterval(() => {
+              vol = Math.min(0.65, vol + 0.08);
+              audio.volume = vol;
+              if (vol >= 0.65) clearInterval(timer);
+            }, 120);
+          }).catch(() => {
+            updateMusicUI(false);
+          });
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        overlay.classList.add('opened');
+        startMusicSmooth();
+      });
+
+      musicToggle.addEventListener('click', () => {
+        if (audio.paused) {
+          startMusicSmooth();
+        } else {
+          audio.pause();
+          updateMusicUI(false);
+        }
+      });
+
+      function goToPage(num) {
+        const target = Math.max(1, Math.min(totalPages, num));
+        currentPage = target;
+        tabs.forEach((t) => {
+          t.classList.toggle('active', Number(t.dataset.page) === target);
+        });
+        pages.forEach((p) => {
+          p.classList.toggle('active', Number(p.dataset.page) === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => goToPage(Number(tab.dataset.page)));
+      });
+
+      document.querySelectorAll('.next-btn').forEach((btn) => {
+        btn.addEventListener('click', () => goToPage(currentPage + 1));
+      });
+
+      document.querySelectorAll('.prev-btn').forEach((btn) => {
+        btn.addEventListener('click', () => goToPage(currentPage - 1));
+      });
+
+      const backTopBtn = document.getElementById('btn-back-top');
+      if (backTopBtn) {
+        backTopBtn.addEventListener('click', () => goToPage(1));
+      }
+
+      // Font size scaler for 38-58 age readability
+      function applyFontSize(newSize) {
+        fontSize = Math.max(16, Math.min(25, newSize));
+        document.documentElement.style.setProperty('--base-fs', fontSize + 'px');
+      }
+
+      document.getElementById('font-inc').addEventListener('click', () => applyFontSize(fontSize + 1));
+      document.getElementById('font-dec').addEventListener('click', () => applyFontSize(fontSize - 1));
+
+      // Lightbox for Gallery (Trang Lộc 4)
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.art-frame').forEach((frame) => {
+        frame.addEventListener('click', () => {
+          lbImg.src = frame.dataset.full;
+          lbCaption.textContent = frame.dataset.caption || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lbImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (overlay.classList.contains('opened') && !lightbox.classList.contains('open')) {
+          if (e.key === 'ArrowRight') goToPage(currentPage + 1);
+          if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+        }
+      });
+
+      // Subtle 4D Golden Light Particles on Canvas
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const count = window.innerWidth < 600 ? 18 : 34;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -Math.random() * 0.35 - 0.12,
+          alpha: Math.random() * 0.45 + 0.18
+        });
+      }
+
+      function tickParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200, 155, 60, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tickParticles);
+      }
+      tickParticles();
+    })();
+  </script>
+</body>
+</html>
